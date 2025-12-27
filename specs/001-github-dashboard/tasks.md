@@ -13,17 +13,17 @@
 
 ---
 
-## Phase 1: Setup (Shared Infrastructure)
+## Phase 1: Setup (Shared Infrastructure) ✅
 
 **Purpose**: Project initialization and dependencies
 
-- [ ] T001 Install dependencies: next-auth@beta, @octokit/rest, date-fns, recharts, @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities
-- [ ] T002 [P] Install shadcn/ui components: button, card, dialog, sheet, skeleton, alert, select
-- [ ] T003 [P] Install dev dependencies: msw, @types/node
-- [ ] T004 Create .env.local file with GitHub OAuth placeholders (GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, NEXTAUTH_URL, NEXTAUTH_SECRET)
-- [ ] T005 [P] Update .gitignore to exclude .env.local and .data/
-- [ ] T006 [P] Create directory structure: src/app/api/auth, src/app/api/github, src/app/api/layout, src/app/dashboard, src/app/components/tiles, src/lib, src/hooks, src/types, tests/{unit,integration,e2e}, .data/
-- [ ] T007 Register GitHub OAuth App and configure callback URL in GitHub settings
+- [X] T001 Install dependencies: next-auth@beta, @octokit/rest, date-fns, recharts, @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities
+- [X] T002 [P] Install shadcn/ui components: button, card, dialog, sheet, skeleton, alert, select
+- [X] T003 [P] Install dev dependencies: msw, @types/node
+- [X] T004 Create .env.local file with GitHub OAuth placeholders (GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, NEXTAUTH_URL, NEXTAUTH_SECRET)
+- [X] T005 [P] Update .gitignore to exclude .env.local and .data/
+- [X] T006 [P] Create directory structure: src/app/api/auth, src/app/api/github, src/app/api/layout, src/app/dashboard, src/app/components/tiles, src/lib, src/hooks, src/types, tests/{unit,integration,e2e}, .data/
+- [X] T007 Register GitHub OAuth App and configure callback URL in GitHub settings
 
 ---
 
