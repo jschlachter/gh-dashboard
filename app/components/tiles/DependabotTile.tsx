@@ -8,6 +8,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useGitHubData } from '@/hooks/useGitHubData';
 import { useIsMobile } from '@/hooks/useMediaQuery';
 import type { DependabotAlert } from '@/types/github';
@@ -101,6 +102,7 @@ function AlertList({ alerts }: { alerts: DependabotAlert[] }) {
  */
 export default function DependabotTile({ className }: DependabotTileProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [severityFilter, setSeverityFilter] = useState<string>('all');
   const isMobile = useIsMobile();
 
   const { data, isLoading, error, refetch, lastUpdated } = useGitHubData<{
@@ -178,7 +180,20 @@ export default function DependabotTile({ className }: DependabotTileProps) {
   }
 
   const summary = data?.summary.dependabot || { critical: 0, high: 0, medium: 0, low: 0 };
-  const alerts = data?.data.dependabotAlerts || [];
+  
+  // Sort alerts by severity: critical > high > medium > low
+  const severityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
+  const sortedAlerts = (data?.data.dependabotAlerts || []).sort((a, b) => {
+    const severityA = severityOrder[a.severity as keyof typeof severityOrder] ?? 999;
+    const severityB = severityOrder[b.severity as keyof typeof severityOrder] ?? 999;
+    return severityA - severityB;
+  });
+  
+  // Filter alerts by selected severity
+  const alerts = severityFilter === 'all'
+    ? sortedAlerts
+    : sortedAlerts.filter(alert => alert.severity === severityFilter);
+  
   const totalCount = summary.critical + summary.high + summary.medium + summary.low;
 
   const ModalContent = (
@@ -192,7 +207,24 @@ export default function DependabotTile({ className }: DependabotTileProps) {
           <DialogTitle>Dependabot Alerts ({totalCount})</DialogTitle>
         </DialogHeader>
       )}
-      <div className="mt-4">
+      <div className="mt-4 space-y-4">
+        <div className="flex items-center gap-2">
+          <label htmlFor="severity-filter" className="text-sm font-medium whitespace-nowrap">
+            Filter by severity:
+          </label>
+          <Select value={severityFilter} onValueChange={setSeverityFilter}>
+            <SelectTrigger id="severity-filter" className="w-full">
+              <SelectValue placeholder="All severities" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All ({totalCount})</SelectItem>
+              <SelectItem value="critical">Critical ({summary.critical})</SelectItem>
+              <SelectItem value="high">High ({summary.high})</SelectItem>
+              <SelectItem value="medium">Medium ({summary.medium})</SelectItem>
+              <SelectItem value="low">Low ({summary.low})</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
         <AlertList alerts={alerts} />
       </div>
     </>
