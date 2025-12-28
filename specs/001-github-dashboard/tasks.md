@@ -81,7 +81,7 @@
 
 ---
 
-## Phase 4: User Story 2 - Monitor Pull Request Activity (Priority: P2)
+## Phase 4: User Story 2 - Monitor Pull Request Activity (Priority: P2) ✅
 
 **Goal**: Display PR statistics including open count, average age, merge rate, and trends across time periods
 
@@ -89,15 +89,15 @@
 
 ### Implementation for User Story 2
 
-- [ ] T038 [US2] Implement GET /api/github/pull-requests route in src/app/api/github/pull-requests/route.ts with aggregation
-- [ ] T039 [P] [US2] Create PullRequestTile component in src/app/components/tiles/PullRequestTile.tsx
-- [ ] T040 [P] [US2] Add Recharts line chart to PullRequestTile for trend visualization
-- [ ] T041 [P] [US2] Add time range selector (daily/weekly/monthly) to PullRequestTile
-- [ ] T042 [P] [US2] Add modal drill-down to PullRequestTile showing all open PRs with details
-- [ ] T043 [P] [US2] Add loading states (Skeleton) to PullRequestTile
-- [ ] T044 [P] [US2] Add error states (Alert) to PullRequestTile
-- [ ] T045 [US2] Integrate PullRequestTile into DashboardGrid
-- [ ] T046 [US2] Update historical data persistence to include PR data
+- [X] T038 [US2] Implement GET /api/github/pull-requests route in src/app/api/github/pull-requests/route.ts with aggregation
+- [X] T039 [P] [US2] Create PullRequestTile component in src/app/components/tiles/PullRequestTile.tsx
+- [X] T040 [P] [US2] Add Recharts line chart to PullRequestTile for trend visualization
+- [X] T041 [P] [US2] Add time range selector (daily/weekly/monthly) to PullRequestTile
+- [X] T042 [P] [US2] Add modal drill-down to PullRequestTile showing all open PRs with details
+- [X] T043 [P] [US2] Add loading states (Skeleton) to PullRequestTile
+- [X] T044 [P] [US2] Add error states (Alert) to PullRequestTile
+- [X] T045 [US2] Integrate PullRequestTile into DashboardGrid
+- [X] T046 [US2] Update historical data persistence to include PR data
 
 **Checkpoint**: User Stories 1 AND 2 both work independently
 
