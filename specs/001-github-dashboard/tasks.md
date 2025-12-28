@@ -147,7 +147,7 @@
 
 ---
 
-## Phase 7: User Story 5 - Customize Dashboard Layout (Priority: P3)
+## Phase 7: User Story 5 - Customize Dashboard Layout (Priority: P3) ✅
 
 **Goal**: Enable drag-and-drop tile reordering with layout persistence across sessions
 
@@ -155,16 +155,16 @@
 
 ### Implementation for User Story 5
 
-- [ ] T065 [P] [US5] Implement GET /api/layout route in src/app/api/layout/route.ts for loading saved layout
-- [ ] T066 [P] [US5] Implement POST /api/layout route in src/app/api/layout/route.ts for saving layout
-- [ ] T067 [US5] Add @dnd-kit DndContext to DashboardGrid component with drag handlers
-- [ ] T068 [US5] Wrap DashboardGrid tiles with SortableContext and useSortable hooks
-- [ ] T069 [US5] Implement useLayout custom hook in src/hooks/useLayout.ts for layout persistence
-- [ ] T070 [P] [US5] Add visual drag indicators (cursor, opacity, drop zones) to tiles
-- [ ] T071 [P] [US5] Add ARIA labels for keyboard navigation during drag-and-drop
-- [ ] T072 [US5] Persist layout to localStorage on drag end
-- [ ] T073 [US5] Load saved layout from localStorage on dashboard mount
-- [ ] T074 [US5] Add layout reset button to restore default tile order
+- [X] T065 [P] [US5] Implement GET /api/layout route in src/app/api/layout/route.ts for loading saved layout
+- [X] T066 [P] [US5] Implement POST /api/layout route in src/app/api/layout/route.ts for saving layout
+- [X] T067 [US5] Add @dnd-kit DndContext to DashboardGrid component with drag handlers
+- [X] T068 [US5] Wrap DashboardGrid tiles with SortableContext and useSortable hooks
+- [X] T069 [US5] Implement useLayout custom hook in src/hooks/useLayout.ts for layout persistence
+- [X] T070 [P] [US5] Add visual drag indicators (cursor, opacity, drop zones) to tiles
+- [X] T071 [P] [US5] Add ARIA labels for keyboard navigation during drag-and-drop
+- [X] T072 [US5] Persist layout to localStorage on drag end
+- [X] T073 [US5] Load saved layout from localStorage on dashboard mount
+- [X] T074 [US5] Add layout reset button to restore default tile order
 
 **Checkpoint**: All user stories (US1-5) are complete and independently functional
 
