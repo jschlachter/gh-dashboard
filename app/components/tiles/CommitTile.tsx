@@ -170,12 +170,12 @@ export default function CommitTile() {
               className="p-3 rounded-lg border bg-card hover:bg-accent transition-colors"
             >
               <div className="flex items-start justify-between gap-2">
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium truncate">{commit.message}</p>
-                  <p className="text-xs text-muted-foreground mt-1">
+                <div className="flex-1 min-w-0 overflow-hidden">
+                  <p className="text-sm font-medium wrap-break-word">{commit.message}</p>
+                  <p className="text-xs text-muted-foreground mt-1 wrap-break-word">
                     {commit.author.name} • {commit.repositoryName}
                   </p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-muted-foreground wrap-break-word">
                     {new Date(commit.timestamp).toLocaleString()}
                   </p>
                 </div>
@@ -183,7 +183,7 @@ export default function CommitTile() {
                   href={commit.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-purple-500 hover:underline whitespace-nowrap"
+                  className="text-xs text-purple-500 hover:underline whitespace-nowrap shrink-0"
                 >
                   View
                 </a>
@@ -281,7 +281,7 @@ export default function CommitTile() {
 
       {isDesktop ? (
         <Dialog open={showModal} onOpenChange={setShowModal}>
-          <DialogContent className="max-w-3xl max-h-[80vh] overflow-y-auto">
+          <DialogContent className="max-w-3xl max-h-[80vh]">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 <GitCommit className="w-5 h-5 text-purple-500" />
@@ -293,7 +293,7 @@ export default function CommitTile() {
         </Dialog>
       ) : (
         <Sheet open={showModal} onOpenChange={setShowModal}>
-          <SheetContent side="bottom" className="h-[80vh] overflow-y-auto">
+          <SheetContent side="bottom" className="h-[80vh]">
             <SheetHeader>
               <SheetTitle className="flex items-center gap-2">
                 <GitCommit className="w-5 h-5 text-purple-500" />
