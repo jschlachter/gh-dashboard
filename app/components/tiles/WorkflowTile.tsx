@@ -39,7 +39,7 @@ function StatItem({ label, value, color }: { label: string; value: string | numb
  */
 function WorkflowRunList({ runs }: { runs: WorkflowRun[] }) {
   return (
-    <div className="space-y-3 max-h-96 overflow-y-auto">
+    <div className="space-y-3">
       {runs.length === 0 ? (
         <p className="text-muted-foreground text-sm text-center py-8">
           No workflow runs found in the selected period.
@@ -212,9 +212,9 @@ export default function WorkflowTile({ className }: WorkflowTileProps) {
           <DialogTitle>Workflow Runs ({summary.totalRuns})</DialogTitle>
         </DialogHeader>
       )}
-      <div className="mt-4 space-y-4">
+      <div className="mt-4 flex flex-col gap-4 h-full overflow-hidden">
         {/* Time Range Selector */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-shrink-0">
           <Calendar className="h-4 w-4" />
           <Select value={timeRange} onValueChange={handleTimeRangeChange}>
             <SelectTrigger className="w-40">
@@ -230,7 +230,7 @@ export default function WorkflowTile({ className }: WorkflowTileProps) {
 
         {/* Chart */}
         {chartData.length > 0 && (
-          <div className="h-64">
+          <div className="h-56 flex-shrink-0">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
                 <CartesianGrid strokeDasharray="3 3" />
@@ -247,9 +247,11 @@ export default function WorkflowTile({ className }: WorkflowTileProps) {
         )}
 
         {/* Workflow Run List */}
-        <div className="pt-4 border-t">
-          <h3 className="font-semibold mb-3">Recent Runs</h3>
-          <WorkflowRunList runs={workflowRuns.slice(0, 50)} />
+        <div className="pt-4 border-t flex-1 min-h-0 flex flex-col overflow-hidden">
+          <h3 className="font-semibold mb-3 flex-shrink-0">Recent Runs</h3>
+          <div className="flex-1 min-h-0 overflow-y-auto">
+            <WorkflowRunList runs={workflowRuns.slice(0, 50)} />
+          </div>
         </div>
       </div>
     </>
@@ -311,13 +313,13 @@ export default function WorkflowTile({ className }: WorkflowTileProps) {
       {/* Modal - Dialog for desktop, Sheet for mobile */}
       {isMobile ? (
         <Sheet open={isModalOpen} onOpenChange={setIsModalOpen}>
-          <SheetContent side="bottom" className="h-[80vh] overflow-y-auto">
+          <SheetContent side="bottom" className="h-[80vh] flex flex-col">
             {ModalContent}
           </SheetContent>
         </Sheet>
       ) : (
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col">
             {ModalContent}
           </DialogContent>
         </Dialog>
