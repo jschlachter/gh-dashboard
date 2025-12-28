@@ -33,19 +33,19 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T008 Create NextAuth configuration in src/app/api/auth/[...nextauth]/route.ts with GitHub provider
-- [ ] T009 [P] Extend NextAuth types in src/types/next-auth.d.ts to include accessToken in session
-- [ ] T010 [P] Create GitHub API client wrapper in src/lib/github-client.ts with Octokit and rate limit utilities
-- [ ] T011 [P] Implement in-memory cache with 5-minute TTL in src/lib/cache.ts
-- [ ] T012 [P] Create GitHub entity types in src/types/github.ts (Repository, SecurityAdvisory, DependabotAlert, PullRequest, Commit, WorkflowRun)
-- [ ] T013 [P] Create dashboard entity types in src/types/dashboard.ts (TileConfig, DashboardLayout, RateLimitInfo)
-- [ ] T014 Implement historical data persistence module in src/lib/historical-data.ts with file-based storage (.data/github-history.json)
-- [ ] T015 [P] Create auth session helper utilities for API routes
-- [ ] T016 [P] Setup MSW handlers for GitHub API mocking in tests/fixtures/github-responses.ts
-- [ ] T017 [P] Configure MSW server for integration tests in tests/integration/setup.ts
-- [ ] T018 Create root layout with auth provider in src/app/layout.tsx
-- [ ] T019 [P] Create landing page in src/app/page.tsx with sign-in button
-- [ ] T020 [P] Update globals.css with Tailwind 4.x config and dark mode variables
+- [X] T008 Create NextAuth configuration in app/api/auth/[...nextauth]/route.ts with GitHub provider
+- [X] T009 [P] Extend NextAuth types in types/next-auth.d.ts to include accessToken in session
+- [X] T010 [P] Create GitHub API client wrapper in lib/github-client.ts with Octokit and rate limit utilities
+- [X] T011 [P] Implement in-memory cache with 5-minute TTL in lib/cache.ts
+- [X] T012 [P] Create GitHub entity types in types/github.ts (Repository, SecurityAdvisory, DependabotAlert, PullRequest, Commit, WorkflowRun)
+- [X] T013 [P] Create dashboard entity types in types/dashboard.ts (TileConfig, DashboardLayout, RateLimitInfo)
+- [X] T014 Implement historical data persistence module in lib/historical-data.ts with file-based storage (.data/github-history.json)
+- [X] T015 [P] Create auth session helper utilities for API routes
+- [X] T016 [P] Setup MSW handlers for GitHub API mocking in tests/fixtures/github-responses.ts
+- [X] T017 [P] Configure MSW server for integration tests in tests/integration/setup.ts
+- [X] T018 Create root layout with auth provider in app/layout.tsx
+- [X] T019 [P] Create landing page in app/page.tsx with sign-in button
+- [X] T020 [P] Update globals.css with Tailwind 4.x config and dark mode variables
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
