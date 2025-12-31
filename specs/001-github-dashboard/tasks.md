@@ -51,7 +51,7 @@
 
 ---
 
-## Phase 3: User Story 6 - View All Authorized Repositories (Priority: P2)
+## Phase 3: User Story 6 - View All Authorized Repositories (Priority: P2) ✅
 
 **Goal**: Display a complete list of all repositories the user has access to with search/filter capabilities and metadata display
 
@@ -61,17 +61,17 @@
 
 ### Implementation for User Story 6
 
-- [ ] T021A [US6] Create RepositoriesTile component in src/app/components/tiles/RepositoriesTile.tsx with summary view (total, private, public counts)
-- [ ] T021B [US6] Add modal dialog (Dialog for desktop, Sheet for mobile) with complete repository list to RepositoriesTile.tsx
-- [ ] T021C [P] [US6] Add Input search field for repository name and owner filtering in RepositoriesTile modal
-- [ ] T021D [P] [US6] Implement client-side filtering logic for repository search in RepositoriesTile.tsx
-- [ ] T021E [P] [US6] Add Badge components to show public/private status for each repository in list
-- [ ] T021F [P] [US6] Add last updated timestamp display for each repository (formatted with date-fns)
-- [ ] T021G [US6] Add loading states (Skeleton) to RepositoriesTile summary and modal
-- [ ] T021H [P] [US6] Add error states (Alert) to RepositoriesTile with retry button
-- [ ] T021I [US6] Add GitHub link buttons for each repository in the modal list
-- [ ] T021J [US6] Integrate RepositoriesTile into DashboardGrid component with 'repositories' tile ID
-- [ ] T021K [US6] Add repositories count badge to show number of repos with security issues (optional enhancement)
+- [X] T021A [US6] Create RepositoriesTile component in src/app/components/tiles/RepositoriesTile.tsx with summary view (total, private, public counts)
+- [X] T021B [US6] Add modal dialog (Dialog for desktop, Sheet for mobile) with complete repository list to RepositoriesTile.tsx
+- [X] T021C [P] [US6] Add Input search field for repository name and owner filtering in RepositoriesTile modal
+- [X] T021D [P] [US6] Implement client-side filtering logic for repository search in RepositoriesTile.tsx
+- [X] T021E [P] [US6] Add Badge components to show public/private status for each repository in list
+- [X] T021F [P] [US6] Add last updated timestamp display for each repository (formatted with date-fns)
+- [X] T021G [US6] Add loading states (Skeleton) to RepositoriesTile summary and modal
+- [X] T021H [P] [US6] Add error states (Alert) to RepositoriesTile with retry button
+- [X] T021I [US6] Add GitHub link buttons for each repository in the modal list
+- [X] T021J [US6] Integrate RepositoriesTile into DashboardGrid component with 'repositories' tile ID
+- [X] T021K [US6] Add repositories count badge to show number of repos with security issues (optional enhancement)
 
 **Checkpoint**: User Story 6 complete - users can view, search, and navigate to all authorized repositories
 

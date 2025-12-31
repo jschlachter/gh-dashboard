@@ -31,6 +31,11 @@ import { RotateCcw } from 'lucide-react';
 import type { Repository, RateLimitInfo } from '@/types/github';
 
 // Dynamic imports for tile components (T095 - Bundle optimization)
+const RepositoriesTile = dynamic(() => import('./tiles/RepositoriesTile'), {
+  loading: () => <TileSkeleton />,
+  ssr: false,
+});
+
 const SecurityTile = dynamic(() => import('./tiles/SecurityTile'), {
   loading: () => <TileSkeleton />,
   ssr: false,
@@ -113,6 +118,7 @@ export default function DashboardGrid() {
 
   // Tile components map
   const tileComponents: Record<string, React.ReactNode> = useMemo(() => ({
+    'repositories': <RepositoriesTile key='repositories' />,
     'security-advisories': <SecurityTile key='security-advisories' />,
     'dependabot-alerts': <DependabotTile key='dependabot-alerts' />,
     'pull-requests': <PullRequestTile key='pull-requests' />,

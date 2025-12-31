@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import type { DashboardLayout } from '@/types/dashboard';
 
 const DEFAULT_TILE_ORDER = [
+  'repositories',
   'security-advisories',
   'dependabot-alerts',
   'pull-requests',
