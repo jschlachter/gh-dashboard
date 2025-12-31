@@ -3,7 +3,7 @@
  * Provides functions to get authenticated user session and access token
  */
 
-import { auth } from "@/app/api/auth/[...nextauth]/route";
+import { auth } from "@/lib/auth";
 
 /**
  * Get the current authenticated session

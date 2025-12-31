@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
-import { auth } from '@/app/api/auth/[...nextauth]/route';
+import { auth } from '@/lib/auth';
 import DashboardGrid from '@/app/components/DashboardGrid';
-import { ThemeToggle } from '@/app/components/ThemeToggle';
+import DashboardHeader from '@/app/components/DashboardHeader';
 
 /**
  * Dashboard Page (Server Component)
@@ -21,16 +21,8 @@ export default async function DashboardPage() {
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="mb-8 flex items-start justify-between">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-            <p className="text-muted-foreground mt-2">
-              Monitor your GitHub repositories, security alerts, and activity
-            </p>
-          </div>
-          <ThemeToggle />
-        </div>
+        {/* Header with global refresh and repository filter */}
+        <DashboardHeader />
 
         {/* Dashboard Grid - Client Component */}
         <DashboardGrid />

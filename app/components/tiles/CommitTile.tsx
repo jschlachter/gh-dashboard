@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { GitCommit, RefreshCw, TrendingUp, Calendar } from "lucide-react";
+import { formatLastUpdated } from "@/lib/format-time";
 
 interface CommitData {
   sha: string;
@@ -274,7 +275,7 @@ export default function CommitTile() {
         <div className="mt-4 pt-4 border-t">
           <p className="text-xs text-muted-foreground flex items-center gap-1">
             <Calendar className="w-3 h-3" />
-            Last updated: {new Date(data.metadata.lastUpdated).toLocaleTimeString()}
+            {formatLastUpdated(data.metadata.lastUpdated)}
           </p>
         </div>
       </Card>

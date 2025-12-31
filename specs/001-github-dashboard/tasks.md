@@ -206,13 +206,13 @@
 
 **Purpose**: Final improvements and deployment preparation
 
-- [ ] T090 [P] Add rate limit warning indicator when remaining requests < 100
-- [ ] T091 [P] Add last updated timestamps to all tiles
-- [ ] T092 [P] Implement empty state component when user has no repositories
-- [ ] T093 [P] Add global refresh button to dashboard header
-- [ ] T094 [P] Add repository filter dropdown (show all vs. specific repos)
-- [ ] T095 [P] Optimize Next.js bundle with dynamic imports for tile components
-- [ ] T096 Run bundle analysis (pnpm build --analyze) and verify <200KB main chunk
+- [X] T090 [P] Add rate limit warning indicator when remaining requests < 100
+- [X] T091 [P] Add last updated timestamps to all tiles
+- [X] T092 [P] Implement empty state component when user has no repositories
+- [X] T093 [P] Add global refresh button to dashboard header
+- [X] T094 [P] Add repository filter dropdown (show all vs. specific repos)
+- [X] T095 [P] Optimize Next.js bundle with dynamic imports for tile components
+- [X] T096 Run bundle analysis (pnpm build --analyze) and verify <200KB main chunk
 - [ ] T097 [P] Run accessibility audit with axe DevTools and fix violations
 - [ ] T098 [P] Test dark mode theme on all components
 - [ ] T099 [P] Test responsive layouts on mobile (320px), tablet (768px), desktop (1024px, 1440px)

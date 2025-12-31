@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/app/api/auth/[...nextauth]/route';
+import { auth } from '@/lib/auth';
 import { createGitHubClient } from '@/lib/lib/github-client';
 import { cache } from '@/lib/lib/cache';
 import type { Repository, RateLimitInfo } from '@/types/github';
@@ -68,17 +68,7 @@ export async function GET(request: NextRequest) {
 
       // Map GitHub API response to our Repository type
       repositories = await Promise.all(
-        data.map(async (repo: {
-          id: number;
-          name: string;
-          full_name: string;
-          owner: { login: string; avatar_url: string };
-          description: string | null;
-          private: boolean;
-          html_url: string;
-          pushed_at: string | null;
-          created_at: string;
-        }) => {
+        data.map(async (repo) => {
           // Check for security advisories and Dependabot alerts
           let hasSecurityAdvisories = false;
           let dependabotAlertsCount = 0;
@@ -115,7 +105,7 @@ export async function GET(request: NextRequest) {
             description: repo.description,
             isPrivate: repo.private,
             url: repo.html_url,
-            pushedAt: repo.pushed_at || repo.created_at,
+            pushedAt: repo.pushed_at || repo.created_at || new Date().toISOString(),
             hasSecurityAdvisories,
             dependabotAlertsCount
           };
@@ -124,10 +114,10 @@ export async function GET(request: NextRequest) {
 
       // Extract rate limit info
       rateLimit = {
-        limit: parseInt(headers['x-ratelimit-limit'] || '5000'),
-        remaining: parseInt(headers['x-ratelimit-remaining'] || '0'),
-        reset: new Date(parseInt(headers['x-ratelimit-reset'] || '0') * 1000).toISOString(),
-        used: parseInt(headers['x-ratelimit-used'] || '0')
+        limit: parseInt(String(headers['x-ratelimit-limit'] || '5000')),
+        remaining: parseInt(String(headers['x-ratelimit-remaining'] || '0')),
+        reset: new Date(parseInt(String(headers['x-ratelimit-reset'] || '0')) * 1000).toISOString(),
+        used: parseInt(String(headers['x-ratelimit-used'] || '0'))
       };
 
     } catch (error) {

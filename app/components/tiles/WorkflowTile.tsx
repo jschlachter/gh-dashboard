@@ -11,6 +11,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sh
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useGitHubData } from '@/hooks/useGitHubData';
 import { useIsMobile } from '@/hooks/useMediaQuery';
+import { formatLastUpdated } from '@/lib/format-time';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import type { WorkflowRun, AggregatedWorkflows, WorkflowSummary } from '@/types/github';
 
@@ -305,7 +306,7 @@ export default function WorkflowTile({ className }: WorkflowTileProps) {
           </div>
 
           <div className="pt-4 border-t text-xs text-muted-foreground">
-            {lastUpdated && `Last updated: ${new Date(lastUpdated).toLocaleTimeString()}`}
+            {formatLastUpdated(lastUpdated)}
           </div>
         </CardContent>
       </Card>

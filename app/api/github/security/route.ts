@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '@/app/api/auth/[...nextauth]/route';
+import { auth } from '@/lib/auth';
 import { createGitHubClient } from '@/lib/lib/github-client';
 import { cache } from '@/lib/lib/cache';
 import type { SecurityAdvisory, DependabotAlert, RateLimitInfo } from '@/types/github';
@@ -36,12 +36,12 @@ export async function GET(request: NextRequest) {
 
     // Try to serve from cache unless refresh requested
     if (!refresh) {
-      const cached = cache.get(cacheKey);
+      const cached = cache.get(cacheKey) as any;
       if (cached) {
         return NextResponse.json(cached, {
           headers: {
             'X-Cache-Status': 'HIT',
-            'X-Last-Updated': cached.metadata.lastUpdated,
+            'X-Last-Updated': cached.metadata?.lastUpdated || new Date().toISOString(),
             'Cache-Control': 'private, max-age=300'
           }
         });
@@ -88,31 +88,18 @@ export async function GET(request: NextRequest) {
             per_page: 100
           });
 
-          advisoryData.forEach((advisory: {
-            ghsa_id: string;
-            severity: string;
-            summary: string;
-            description: string;
-            cve_id: string | null;
-            vulnerabilities?: Array<{
-              package?: { name?: string };
-              patched_versions?: string;
-            }>;
-            published_at: string;
-            html_url: string;
-            state: string;
-          }) => {
+          advisoryData.forEach((advisory) => {
             advisories.push({
               id: advisory.ghsa_id,
               repositoryId: repo.id,
               repositoryName: `${repo.owner}/${repo.name}`,
-              severity: advisory.severity.toLowerCase() as 'critical' | 'high' | 'medium' | 'low',
+              severity: (advisory.severity?.toLowerCase() || 'low') as 'critical' | 'high' | 'medium' | 'low',
               title: advisory.summary,
-              description: advisory.description,
+              description: advisory.description || '',
               cve: advisory.cve_id || null,
               affectedPackage: advisory.vulnerabilities?.[0]?.package?.name || 'Unknown',
               patchedVersion: advisory.vulnerabilities?.[0]?.patched_versions || null,
-              publishedAt: advisory.published_at,
+              publishedAt: advisory.published_at || new Date().toISOString(),
               url: advisory.html_url,
               status: advisory.state === 'withdrawn' ? 'dismissed' : 'open'
             });
@@ -126,21 +113,7 @@ export async function GET(request: NextRequest) {
             per_page: 100
           });
 
-          alertData.forEach((alert: {
-            number: number;
-            security_vulnerability?: {
-              severity?: string;
-              package?: { name?: string };
-              vulnerable_version_range?: string;
-              first_patched_version?: { identifier?: string };
-            };
-            dependency?: { manifest_path?: string };
-            created_at: string;
-            dismissed_at: string | null;
-            dismissed_reason: string | null;
-            html_url: string;
-            state: string;
-          }) => {
+          alertData.forEach((alert) => {
             dependabotAlerts.push({
               id: alert.number,
               repositoryId: repo.id,
@@ -154,16 +127,16 @@ export async function GET(request: NextRequest) {
               dismissedAt: alert.dismissed_at || null,
               dismissReason: alert.dismissed_reason || null,
               url: alert.html_url,
-              state: alert.state
+              state: alert.state === 'auto_dismissed' ? 'dismissed' : alert.state as 'open' | 'dismissed' | 'fixed'
             });
           });
 
           // Extract rate limit from last response
           rateLimit = {
-            limit: parseInt(alertHeaders['x-ratelimit-limit'] || '5000'),
-            remaining: parseInt(alertHeaders['x-ratelimit-remaining'] || '0'),
-            reset: new Date(parseInt(alertHeaders['x-ratelimit-reset'] || '0') * 1000).toISOString(),
-            used: parseInt(alertHeaders['x-ratelimit-used'] || '0')
+            limit: parseInt(String(alertHeaders['x-ratelimit-limit'] || '5000')),
+            remaining: parseInt(String(alertHeaders['x-ratelimit-remaining'] || '0')),
+            reset: new Date(parseInt(String(alertHeaders['x-ratelimit-reset'] || '0')) * 1000).toISOString(),
+            used: parseInt(String(alertHeaders['x-ratelimit-used'] || '0'))
           };
 
         } catch (error) {

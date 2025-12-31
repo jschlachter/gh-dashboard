@@ -1,4 +1,4 @@
-import { auth } from "@/app/api/auth/[...nextauth]/route";
+import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -28,7 +28,7 @@ export default async function LandingPage() {
           </p>
           <form action={async () => {
             "use server";
-            const { signIn } = await import("@/app/api/auth/[...nextauth]/route");
+            const { signIn } = await import("@/lib/auth");
             await signIn("github", { redirectTo: "/dashboard" });
           }}>
             <Button type="submit" size="lg" className="gap-2">

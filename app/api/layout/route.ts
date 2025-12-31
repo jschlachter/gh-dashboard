@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { auth } from '../auth/[...nextauth]/route';
+import { auth } from '@/lib/auth';
 import type { DashboardLayout } from '@/types/dashboard';
 import * as fs from 'fs/promises';
 import * as path from 'path';

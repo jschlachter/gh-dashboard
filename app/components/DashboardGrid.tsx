@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import {
   DndContext,
   closestCenter,
@@ -19,14 +20,58 @@ import {
   rectSortingStrategy,
 } from '@dnd-kit/sortable';
 import { useLayout } from '@/hooks/useLayout';
+import { useGitHubData } from '@/hooks/useGitHubData';
 import SortableTile from '@/app/components/SortableTile';
-import SecurityTile from './tiles/SecurityTile';
-import DependabotTile from './tiles/DependabotTile';
-import PullRequestTile from './tiles/PullRequestTile';
-import WorkflowTile from './tiles/WorkflowTile';
-import CommitTile from './tiles/CommitTile';
+import RateLimitWarning from '@/app/components/RateLimitWarning';
+import EmptyState from '@/app/components/EmptyState';
 import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { RotateCcw } from 'lucide-react';
+import type { Repository, RateLimitInfo } from '@/types/github';
+
+// Dynamic imports for tile components (T095 - Bundle optimization)
+const SecurityTile = dynamic(() => import('./tiles/SecurityTile'), {
+  loading: () => <TileSkeleton />,
+  ssr: false,
+});
+
+const DependabotTile = dynamic(() => import('./tiles/DependabotTile'), {
+  loading: () => <TileSkeleton />,
+  ssr: false,
+});
+
+const PullRequestTile = dynamic(() => import('./tiles/PullRequestTile'), {
+  loading: () => <TileSkeleton />,
+  ssr: false,
+});
+
+const CommitTile = dynamic(() => import('./tiles/CommitTile'), {
+  loading: () => <TileSkeleton />,
+  ssr: false,
+});
+
+const WorkflowTile = dynamic(() => import('./tiles/WorkflowTile'), {
+  loading: () => <TileSkeleton />,
+  ssr: false,
+});
+
+// Loading skeleton for tiles
+function TileSkeleton() {
+  return (
+    <Card>
+      <CardHeader className="flex flex-row items-center justify-between pb-2">
+        <Skeleton className="h-6 w-40" />
+        <Skeleton className="h-8 w-8 rounded" />
+      </CardHeader>
+      <CardContent className="space-y-3">
+        <Skeleton className="h-10 w-full" />
+        <Skeleton className="h-8 w-3/4" />
+        <Skeleton className="h-8 w-1/2" />
+      </CardContent>
+    </Card>
+  );
+}
 
 /**
  * DashboardGrid Component
@@ -40,6 +85,19 @@ import { RotateCcw } from 'lucide-react';
 export default function DashboardGrid() {
   const { layout, isLoading, saveLayout, resetLayout } = useLayout();
   const [activeId, setActiveId] = useState<string | null>(null);
+  
+  // Fetch repositories to get rate limit info
+  const { data: reposData } = useGitHubData<{
+    data: Repository[];
+    metadata: {
+      totalCount: number;
+      lastUpdated: string;
+      rateLimit: RateLimitInfo;
+    };
+  }>({
+    endpoint: '/api/github/repositories',
+    refetchInterval: 5 * 60 * 1000, // 5 minutes
+  });
 
   // Configure sensors for drag detection
   const sensors = useSensors(
@@ -54,19 +112,19 @@ export default function DashboardGrid() {
   );
 
   // Tile components map
-  const tileComponents: Record<string, React.ReactNode> = {
+  const tileComponents: Record<string, React.ReactNode> = useMemo(() => ({
     'security-advisories': <SecurityTile key='security-advisories' />,
     'dependabot-alerts': <DependabotTile key='dependabot-alerts' />,
     'pull-requests': <PullRequestTile key='pull-requests' />,
     'commits': <CommitTile key='commits'/>,
     'workflows': <WorkflowTile key='workflows' />,
-  };
+  }), []);
 
   // Get ordered tiles based on layout
   const orderedTiles = useMemo(() => {
     if (!layout?.tileOrder) return Object.keys(tileComponents);
     return layout.tileOrder.filter((id) => id in tileComponents);
-  }, [layout?.tileOrder]);
+  }, [layout, tileComponents]);
 
   const handleDragStart = (event: DragStartEvent) => {
     setActiveId(event.active.id as string);
@@ -100,9 +158,24 @@ export default function DashboardGrid() {
       </div>
     );
   }
+  
+  // Check if user has no repositories
+  const hasNoRepositories = reposData?.data && reposData.data.length === 0;
+  
+  if (hasNoRepositories) {
+    return (
+      <div className="space-y-4">
+        <RateLimitWarning rateLimit={reposData?.metadata.rateLimit} />
+        <EmptyState />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">
+      {/* Rate limit warning */}
+      <RateLimitWarning rateLimit={reposData?.metadata.rateLimit} />
+      
       {/* Layout controls */}
       <div className="flex justify-end">
         <Button
