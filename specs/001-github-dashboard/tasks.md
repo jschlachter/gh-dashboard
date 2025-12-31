@@ -51,7 +51,33 @@
 
 ---
 
-## Phase 3: User Story 1 - View Repository Security Overview (Priority: P1) 🎯 MVP ✅
+## Phase 3: User Story 6 - View All Authorized Repositories (Priority: P2)
+
+**Goal**: Display a complete list of all repositories the user has access to with search/filter capabilities and metadata display
+
+**Independent Test**: User can log in, see all repositories with metadata (name, owner, visibility, last updated), search/filter the list, and navigate to GitHub
+
+**Why First**: This story provides the foundation and context for all other stories - knowing which repositories are being monitored. The repositories API is already implemented (T021), so this focuses on the tile UI.
+
+### Implementation for User Story 6
+
+- [ ] T021A [US6] Create RepositoriesTile component in src/app/components/tiles/RepositoriesTile.tsx with summary view (total, private, public counts)
+- [ ] T021B [US6] Add modal dialog (Dialog for desktop, Sheet for mobile) with complete repository list to RepositoriesTile.tsx
+- [ ] T021C [P] [US6] Add Input search field for repository name and owner filtering in RepositoriesTile modal
+- [ ] T021D [P] [US6] Implement client-side filtering logic for repository search in RepositoriesTile.tsx
+- [ ] T021E [P] [US6] Add Badge components to show public/private status for each repository in list
+- [ ] T021F [P] [US6] Add last updated timestamp display for each repository (formatted with date-fns)
+- [ ] T021G [US6] Add loading states (Skeleton) to RepositoriesTile summary and modal
+- [ ] T021H [P] [US6] Add error states (Alert) to RepositoriesTile with retry button
+- [ ] T021I [US6] Add GitHub link buttons for each repository in the modal list
+- [ ] T021J [US6] Integrate RepositoriesTile into DashboardGrid component with 'repositories' tile ID
+- [ ] T021K [US6] Add repositories count badge to show number of repos with security issues (optional enhancement)
+
+**Checkpoint**: User Story 6 complete - users can view, search, and navigate to all authorized repositories
+
+---
+
+## Phase 4: User Story 1 - View Repository Security Overview (Priority: P1) 🎯 MVP ✅
 
 **Goal**: Display all security advisories and Dependabot alerts across repositories with severity grouping
 
@@ -81,7 +107,7 @@
 
 ---
 
-## Phase 4: User Story 2 - Monitor Pull Request Activity (Priority: P2) ✅
+## Phase 5: User Story 2 - Monitor Pull Request Activity (Priority: P2) ✅
 
 **Goal**: Display PR statistics including open count, average age, merge rate, and trends across time periods
 
@@ -103,7 +129,7 @@
 
 ---
 
-## Phase 5: User Story 3 - Track Code Contribution Activity (Priority: P2) ✅
+## Phase 6: User Story 3 - Track Code Contribution Activity (Priority: P2) ✅
 
 **Goal**: Display commit activity with daily/weekly/monthly aggregation and repository comparison
 
@@ -125,7 +151,7 @@
 
 ---
 
-## Phase 6: User Story 4 - Monitor Workflow Execution Status (Priority: P3) ✅
+## Phase 7: User Story 4 - Monitor Workflow Execution Status (Priority: P3) ✅
 
 **Goal**: Display GitHub Actions workflow run statistics with success/failure breakdown and trends
 
@@ -147,7 +173,7 @@
 
 ---
 
-## Phase 7: User Story 5 - Customize Dashboard Layout (Priority: P3) ✅
+## Phase 8: User Story 5 - Customize Dashboard Layout (Priority: P3) ✅
 
 **Goal**: Enable drag-and-drop tile reordering with layout persistence across sessions
 
@@ -170,7 +196,7 @@
 
 ---
 
-## Phase 8: Testing (All User Stories)
+## Phase 9: Testing (All User Stories)
 
 **Purpose**: Comprehensive test coverage per Constitution requirements
 
@@ -202,7 +228,7 @@
 
 ---
 
-## Phase 9: Polish & Cross-Cutting Concerns
+## Phase 10: Polish & Cross-Cutting Concerns
 
 **Purpose**: Final improvements and deployment preparation
 
@@ -231,21 +257,23 @@
 
 - **Phase 1 (Setup)**: No dependencies - start immediately
 - **Phase 2 (Foundational)**: Depends on Phase 1 completion - BLOCKS all user stories
-- **Phase 3 (US1)**: Depends on Phase 2 completion - MVP foundation
-- **Phase 4 (US2)**: Depends on Phase 2 completion - can start in parallel with US3 if resourced
-- **Phase 5 (US3)**: Depends on Phase 2 completion - can start in parallel with US2 if resourced
-- **Phase 6 (US4)**: Depends on Phase 2 completion - can start in parallel with US2/US3 if resourced
-- **Phase 7 (US5)**: Depends on Phase 3-6 completion (needs tiles to exist for drag-and-drop)
-- **Phase 8 (Testing)**: Can write tests alongside implementation (TDD) or after completion
-- **Phase 9 (Polish)**: Depends on desired user stories being complete
+- **Phase 3 (US6)**: Depends on Phase 2 completion - Repository list foundation (recommended first)
+- **Phase 4 (US1)**: Depends on Phase 2 completion - MVP foundation (can start in parallel with US6)
+- **Phase 5 (US2)**: Depends on Phase 2 completion - can start in parallel with US3/US4 if resourced
+- **Phase 6 (US3)**: Depends on Phase 2 completion - can start in parallel with US2/US4 if resourced
+- **Phase 7 (US4)**: Depends on Phase 2 completion - can start in parallel with US2/US3 if resourced
+- **Phase 8 (US5)**: Depends on Phase 3-7 completion (needs tiles to exist for drag-and-drop)
+- **Phase 9 (Testing)**: Can write tests alongside implementation (TDD) or after completion
+- **Phase 10 (Polish)**: Depends on desired user stories being complete
 
 ### User Story Dependencies
 
-- **US1 (Security Overview)**: No dependencies on other stories - can complete first for MVP
-- **US2 (Pull Requests)**: Independent from US1, US3, US4 - can run in parallel
-- **US3 (Commits)**: Independent from US1, US2, US4 - can run in parallel
-- **US4 (Workflows)**: Independent from US1, US2, US3 - can run in parallel
-- **US5 (Layout)**: Depends on at least US1 being complete (needs tiles to reorder)
+- **US6 (Repository List)**: No dependencies on other stories - provides context for all other stories
+- **US1 (Security Overview)**: No dependencies on other stories - can complete for MVP alongside US6
+- **US2 (Pull Requests)**: Independent from US1, US3, US4, US6 - can run in parallel
+- **US3 (Commits)**: Independent from US1, US2, US4, US6 - can run in parallel
+- **US4 (Workflows)**: Independent from US1, US2, US3, US6 - can run in parallel
+- **US5 (Layout)**: Depends on at least US1 and US6 being complete (needs tiles to reorder)
 
 ### Within Each User Story
 
@@ -263,7 +291,10 @@
 **Phase 2 (Foundational)**:
 - T009, T010, T011, T012, T013, T016, T017, T019, T020 can all run in parallel
 
-**Phase 3 (US1)**:
+**Phase 3 (US6)**:
+- T021C (search field), T021D (filter logic), T021E (badges), T021F (timestamps), T021H (error states) can run in parallel
+
+**Phase 4 (US1)**:
 - T021 (repositories API) and T022 (security API) can run in parallel
 - T024 (loading) and T025 (error) can run in parallel
 - T027 (SecurityTile) and T028 (DependabotTile) can run in parallel
@@ -271,11 +302,11 @@
 - T033 (Security loading) and T034 (Dependabot loading) can run in parallel
 - T035 (Security error) and T036 (Dependabot error) can run in parallel
 
-**Phase 4-6 (US2, US3, US4)**: Entire user stories can run in parallel with separate developers
+**Phase 5-7 (US2, US3, US4)**: Entire user stories can run in parallel with separate developers
 
-**Phase 8 (Testing)**: Most tests within each category can run in parallel
+**Phase 9 (Testing)**: Most tests within each category can run in parallel
 
-**Phase 9 (Polish)**: T090, T091, T092, T093, T094, T095, T097, T098, T099, T100 can run in parallel
+**Phase 10 (Polish)**: T090, T091, T092, T093, T094, T095, T097, T098, T099, T100 can run in parallel
 
 ---
 
@@ -285,24 +316,25 @@
 
 1. **Phase 1**: Setup (1-2 hours)
 2. **Phase 2**: Foundational (4-6 hours) - CRITICAL
-3. **Phase 3**: User Story 1 only (6-8 hours)
-4. **Validate**: Test security dashboard independently
-5. **Deploy MVP**: Ship US1 to production
+3. **Phase 3**: User Story 6 - Repository list (2-3 hours) - Provides context
+4. **Phase 4**: User Story 1 - Security overview (6-8 hours) - Core value
+5. **Validate**: Test repository list and security dashboard together
+6. **Deploy MVP**: Ship US6 + US1 to production
 
-**MVP Scope**: Just User Story 1 provides immediate value (security overview)
+**MVP Scope**: User Stories 6 + 1 provide immediate value (know your repos + security overview)
 
 ### Incremental Delivery
 
 1. **Foundation**: Phase 1 + 2 (6-8 hours total)
-2. **MVP (US1)**: Phase 3 (6-8 hours) → Deploy
-3. **Add US2**: Phase 4 (4-6 hours) → Deploy
-4. **Add US3**: Phase 5 (4-6 hours) → Deploy
-5. **Add US4**: Phase 6 (4-6 hours) → Deploy
-6. **Add US5**: Phase 7 (4-6 hours) → Deploy
-7. **Testing**: Phase 8 (8-12 hours)
-8. **Polish**: Phase 9 (4-6 hours) → Final deploy
+2. **MVP (US6 + US1)**: Phase 3 + 4 (8-11 hours) → Deploy
+3. **Add US2**: Phase 5 (4-6 hours) → Deploy
+4. **Add US3**: Phase 6 (4-6 hours) → Deploy
+5. **Add US4**: Phase 7 (4-6 hours) → Deploy
+6. **Add US5**: Phase 8 (4-6 hours) → Deploy
+7. **Testing**: Phase 9 (8-12 hours)
+8. **Polish**: Phase 10 (4-6 hours) → Final deploy
 
-**Total Estimate**: 40-60 hours for full feature
+**Total Estimate**: 42-65 hours for full feature
 
 ### Parallel Team Strategy
 
@@ -310,33 +342,34 @@ With 3 developers:
 
 1. **Week 1**: All complete Phase 1 + 2 together (foundation)
 2. **Week 2**:
-   - Dev A: US1 (Security) → MVP
+   - Dev A: US6 (Repository list) + US1 (Security) → MVP
    - Dev B: US2 (PRs)
    - Dev C: US3 (Commits)
 3. **Week 3**:
    - Dev A: US4 (Workflows)
    - Dev B: US5 (Layout)
-   - Dev C: Testing (Phase 8)
-4. **Week 4**: All work on Polish (Phase 9) together
+   - Dev C: Testing (Phase 9)
+4. **Week 4**: All work on Polish (Phase 10) together
 
 ---
 
 ## Task Count Summary
 
-- **Total Tasks**: 105
+- **Total Tasks**: 116
 - **Phase 1 (Setup)**: 7 tasks
 - **Phase 2 (Foundational)**: 13 tasks (BLOCKING)
-- **Phase 3 (US1)**: 17 tasks
-- **Phase 4 (US2)**: 9 tasks
-- **Phase 5 (US3)**: 9 tasks
-- **Phase 6 (US4)**: 9 tasks
-- **Phase 7 (US5)**: 10 tasks
-- **Phase 8 (Testing)**: 15 tasks
-- **Phase 9 (Polish)**: 16 tasks
+- **Phase 3 (US6)**: 11 tasks
+- **Phase 4 (US1)**: 17 tasks
+- **Phase 5 (US2)**: 9 tasks
+- **Phase 6 (US3)**: 9 tasks
+- **Phase 7 (US4)**: 9 tasks
+- **Phase 8 (US5)**: 10 tasks
+- **Phase 9 (Testing)**: 15 tasks
+- **Phase 10 (Polish)**: 16 tasks
 
-**Parallelizable**: 45 tasks marked [P] (42% of total)
+**Parallelizable**: ~50 tasks marked [P] (43% of total)
 
-**MVP Scope** (US1 only): 37 tasks (Phase 1 + 2 + 3)
+**MVP Scope** (US6 + US1): 48 tasks (Phase 1 + 2 + 3 + 4)
 
 ---
 

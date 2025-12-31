@@ -279,7 +279,7 @@ Represents a dashboard tile component configuration (frontend state, not persist
 
 **Fields:**
 - `id: string` - Unique tile identifier (e.g., "security-advisories")
-- `type: 'security' | 'dependabot' | 'pull-requests' | 'commits' | 'workflows'` - Tile type
+- `type: 'security' | 'dependabot' | 'pull-requests' | 'commits' | 'workflows' | 'repositories'` - Tile type
 - `title: string` - Display title (e.g., "Security Advisories")
 - `icon: React.ComponentType` - Icon component (from lucide-react)
 - `color: string` - Tailwind color class (e.g., "border-red-500")
@@ -430,6 +430,24 @@ const weeklyData = Object.entries(workflowsByWeek).map(([week, runs]) => ({
   success: runs.filter(r => r.conclusion === 'success').length,
   failed: runs.filter(r => r.conclusion === 'failure').length,
 }));
+```
+
+### Repositories Tile
+```typescript
+const repositoriesSummary = {
+  total: repositories.length,
+  private: repositories.filter(r => r.isPrivate).length,
+  public: repositories.filter(r => !r.isPrivate).length,
+  withSecurityIssues: repositories.filter(r => r.hasSecurityAdvisories || r.dependabotAlertsCount > 0).length,
+  recentlyUpdated: repositories.filter(r => 
+    new Date(r.pushedAt) > new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) // Last 7 days
+  ).length,
+};
+
+// For detailed view/modal:
+const sortedRepositories = repositories.sort((a, b) => 
+  new Date(b.pushedAt).getTime() - new Date(a.pushedAt).getTime()
+);
 ```
 
 ---

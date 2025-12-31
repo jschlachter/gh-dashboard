@@ -97,6 +97,24 @@ As a repository manager, I need to reorganize dashboard tiles to match my workfl
 
 ---
 
+### User Story 6 - View All Authorized Repositories (Priority: P2)
+
+As a repository manager, I need to see a complete list of all repositories I have access to so I can quickly identify and navigate to specific repositories.
+
+**Why this priority**: Understanding which repositories are being monitored is essential for dashboard context and helps users verify they have access to the right repos.
+
+**Independent Test**: User can view a list of all authorized repositories with basic information (name, visibility, last updated) and navigate to specific repositories.
+
+**Acceptance Scenarios**:
+
+1. **Given** I have access to multiple repositories, **When** I view the repositories list, **Then** I see all repositories with their name, owner, visibility status, and last push date
+2. **Given** I want to see repository details, **When** I click on a repository in the list, **Then** I can see additional information including description, open issues count, and link to GitHub
+3. **Given** I have many repositories, **When** I view the list, **Then** I can search/filter repositories by name or owner
+4. **Given** repositories have different visibility levels, **When** I view the list, **Then** I can clearly distinguish between public and private repositories
+5. **Given** I want to focus on specific repositories, **When** I interact with the repository list, **Then** I can select repositories to filter dashboard data (future enhancement)
+
+---
+
 ### Edge Cases
 
 - What happens when a user has no repositories to manage? Display empty state with guidance
@@ -137,6 +155,11 @@ As a repository manager, I need to reorganize dashboard tiles to match my workfl
 - **FR-019**: Users MUST be able to click on tiles to view detailed information in a modal or drawer overlay
 - **FR-020**: Detail views MUST include links to relevant GitHub pages for further action
 - **FR-021**: System MUST display an empty state with helpful guidance when no repositories are available
+- **FR-022**: System MUST display a complete list of all repositories the authenticated user has access to in a dedicated view
+- **FR-023**: Users MUST be able to see repository metadata including name, owner, visibility status, description, and last push date
+- **FR-024**: Users MUST be able to search or filter the repository list by name or owner
+- **FR-025**: System MUST visually distinguish between public and private repositories in the list
+- **FR-026**: Users MUST be able to click on a repository to view additional details in a modal or navigate to GitHub
 
 ### Key Entities
 

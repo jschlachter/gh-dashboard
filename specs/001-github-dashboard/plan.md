@@ -19,7 +19,7 @@ Build a dashboard that displays security advisories, Dependabot alerts, pull req
 **Project Type**: Web (Next.js App Router with server + client components)  
 **Performance Goals**: LCP ≤2.5s, FID ≤100ms, CLS ≤0.1 per constitution; tile data loads in <3 seconds (FR requirement); support up to 100 repositories without degradation  
 **Constraints**: GitHub API rate limits (5000/hour authenticated), 5-minute cache refresh interval, fixed-size tiles in responsive grid, modal-based drill-down UI  
-**Scale/Scope**: 100 repositories max per user, 5-10 tile types, historical data for trends (daily/weekly/monthly), single-user dashboard per session
+**Scale/Scope**: 100 repositories max per user, 6-10 tile types (including repository list view), historical data for trends (daily/weekly/monthly), single-user dashboard per session, searchable/filterable repository list
 
 ## Constitution Check
 
@@ -144,7 +144,8 @@ src/
 │           ├── DependabotTile.tsx
 │           ├── PullRequestTile.tsx
 │           ├── CommitTile.tsx
-│           └── WorkflowTile.tsx
+│           ├── WorkflowTile.tsx
+│           └── RepositoriesTile.tsx
 ├── components/ui/              # shadcn components (Button, Card, Modal, etc.)
 ├── lib/
 │   ├── github-client.ts        # Octokit wrapper with rate limit handling

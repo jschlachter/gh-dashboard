@@ -349,9 +349,10 @@ import { arrayMove, SortableContext, rectSortingStrategy } from '@dnd-kit/sortab
 import SecurityTile from './tiles/SecurityTile';
 import PullRequestTile from './tiles/PullRequestTile';
 import CommitTile from './tiles/CommitTile';
+import RepositoriesTile from './tiles/RepositoriesTile';
 // ... import other tiles
 
-const DEFAULT_TILE_ORDER = ['security', 'dependabot', 'pull-requests', 'commits', 'workflows'];
+const DEFAULT_TILE_ORDER = ['repositories', 'security', 'dependabot', 'pull-requests', 'commits', 'workflows'];
 
 export default function DashboardGrid() {
   const [tileOrder, setTileOrder] = useState(DEFAULT_TILE_ORDER);
@@ -383,6 +384,8 @@ export default function DashboardGrid() {
 
   const renderTile = (tileId: string) => {
     switch (tileId) {
+      case 'repositories':
+        return <RepositoriesTile key={tileId} />;
       case 'security':
         return <SecurityTile key={tileId} />;
       case 'pull-requests':
@@ -494,7 +497,141 @@ export default function SecurityTile() {
 }
 ```
 
-**Repeat for other tiles**: `DependabotTile.tsx`, `PullRequestTile.tsx`, `CommitTile.tsx`, `WorkflowTile.tsx` (follow same pattern).
+**Repeat for other tiles**: `DependabotTile.tsx`, `PullRequestTile.tsx`, `CommitTile.tsx`, `WorkflowTile.tsx`, `RepositoriesTile.tsx` (follow same pattern).
+
+**File**: `src/app/components/tiles/RepositoriesTile.tsx` (Repositories List Tile)
+
+```typescript
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+
+export default function RepositoriesTile() {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const { attributes, listeners, setNodeRef, transform, transition } = useSortable({ id: 'repositories' });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+
+  useEffect(() => {
+    fetch('/api/github/repositories')
+      .then(res => res.json())
+      .then(data => {
+        setData(data);
+        setLoading(false);
+      })
+      .catch(err => setLoading(false));
+  }, []);
+
+  if (loading) {
+    return (
+      <Card ref={setNodeRef} style={style} {...attributes} {...listeners}>
+        <CardHeader>
+          <Skeleton className="h-4 w-32" />
+        </CardHeader>
+        <CardContent>
+          <Skeleton className="h-8 w-16" />
+        </CardContent>
+      </Card>
+    );
+  }
+
+  const repositories = data?.data || [];
+  const filteredRepos = repositories.filter(repo =>
+    repo.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    repo.owner.login.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  return (
+    <>
+      <Card 
+        ref={setNodeRef} 
+        style={style} 
+        {...attributes} 
+        {...listeners} 
+        className="cursor-move"
+        onClick={() => setModalOpen(true)}
+      >
+        <CardHeader>
+          <CardTitle>Repositories</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-2">
+            <div className="flex justify-between">
+              <span>Total:</span>
+              <span className="font-bold">{repositories.length}</span>
+            </div>
+            <div className="flex justify-between">
+              <span>Private:</span>
+              <span className="font-bold">{repositories.filter(r => r.isPrivate).length}</span>
+            </div>
+            <div className="flex justify-between">
+              <span>Public:</span>
+              <span className="font-bold">{repositories.filter(r => !r.isPrivate).length}</span>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Dialog open={modalOpen} onOpenChange={setModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[80vh] overflow-auto">
+          <DialogHeader>
+            <DialogTitle>All Repositories</DialogTitle>
+          </DialogHeader>
+          <Input
+            placeholder="Search repositories..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="mb-4"
+          />
+          <div className="space-y-3">
+            {filteredRepos.map(repo => (
+              <Card key={repo.id} className="p-4">
+                <div className="flex justify-between items-start">
+                  <div>
+                    <a 
+                      href={repo.url} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-lg font-semibold hover:underline"
+                    >
+                      {repo.fullName}
+                    </a>
+                    {repo.description && (
+                      <p className="text-sm text-muted-foreground mt-1">{repo.description}</p>
+                    )}
+                    <div className="flex gap-2 mt-2">
+                      <Badge variant={repo.isPrivate ? 'secondary' : 'outline'}>
+                        {repo.isPrivate ? 'Private' : 'Public'}
+                      </Badge>
+                      <span className="text-xs text-muted-foreground">
+                        Updated: {new Date(repo.pushedAt).toLocaleDateString()}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+```
 
 ---
 
